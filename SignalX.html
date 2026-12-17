@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SignalX</title>
+<meta name="claude:search" content="Aplikasi signal trading XAUUSD live dengan dua halaman: Signal (buy atau sell, entry, SL, TP1 sampai TP3 dengan tanda ✅ atau ❌) dan Performance (winrate, win, loss, hasil per strategi). Signal muncul otomatis dari strategi ICT, SMC, SND, SNR, AMD, market structure, retest sesi, trendline, CRT (candle range theory), SMC order block, Fibonacci 71.5 persen, RBS dan SBR, MSNR classic V, classic A, quasimodo, OCL dengan RR 1:3. Mirip dashboard sinyal forex dan crypto di ponsel, terang dan gelap.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f5;--card:#fff;--tx:#0e1a2b;--mu:#66738a;--bd:#dde3ec;--g:#0a8f6a;--r:#d6454b;--ac:#3b49df;--gs:#e0f4ee;--rs:#fbe6e7;--as:#e8eafc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1220;--card:#111c2f;--tx:#e7edf7;--mu:#8895ac;--bd:#1f2d44;--g:#2fd1a0;--r:#ff6b70;--ac:#7c8aff;--gs:#0f2f2a;--rs:#35191f;--as:#1b2447;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1220;--card:#111c2f;--tx:#e7edf7;--mu:#8895ac;--bd:#1f2d44;--g:#2fd1a0;--r:#ff6b70;--ac:#7c8aff;--gs:#0f2f2a;--rs:#35191f;--as:#1b2447;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font:500 14px/1.4 Manrope,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:560px;margin:0 auto;padding-bottom:88px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+[hidden]{display:none!important}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--bd);padding:12px 14px 8px}
+.hd{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:20px;font-weight:800;letter-spacing:-.3px}
+.live{font-size:12px;color:var(--mu);display:flex;align-items:center;gap:6px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.live::before{animation:none}}
+#tk{display:flex;gap:14px;overflow-x:auto;padding-top:8px;font-size:12px;color:var(--mu);white-space:nowrap}
+#tk b{font-variant-numeric:tabular-nums}.up{color:var(--g)}.dn{color:var(--r)}
+.chips{display:flex;gap:8px;padding:12px 12px 0}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:700;font-size:13px;padding:6px 13px;border-radius:99px}
+.chip.on{background:var(--tx);color:var(--card);border-color:var(--tx)}
+.cd{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 12px}
+.top{display:flex;align-items:center;gap:8px}
+.pair{font-weight:800;font-size:17px}
+.sd{padding:2px 9px;border-radius:7px;font-weight:800;font-size:12px}
+.buy{background:var(--gs);color:var(--g)}.sell{background:var(--rs);color:var(--r)}
+.st{margin-left:auto;font-weight:800;font-size:12px;padding:3px 9px;border-radius:7px}
+.st.win{background:var(--gs);color:var(--g)}.st.loss{background:var(--rs);color:var(--r)}.st.act{background:var(--as);color:var(--ac)}
+.sub{color:var(--mu);font-size:12px;margin:5px 0 11px}
+.sub b{color:var(--tx);font-weight:700}
+.gr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.c{background:var(--bg);border-radius:10px;padding:7px 9px;grid-column:span 2}
+.c.w{grid-column:span 3}
+.c i{display:block;font-style:normal;font-size:11px;color:var(--mu)}
+.c b{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.c.ok{background:var(--gs)}.c.ok i{color:var(--g);font-weight:800}
+.c.no{background:var(--rs)}.c.no i{color:var(--r);font-weight:800}
+.lad{position:relative;height:6px;border-radius:3px;background:var(--bd);margin:14px 4px 6px}
+.lad span{position:absolute;top:-3px;width:2px;height:12px;background:var(--mu);opacity:.5}
+.lad em{position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ac);border:3px solid var(--card)}
+.ft{font-size:12px;color:var(--mu)}.ft b{color:var(--tx)}
+.emp{text-align:center;color:var(--mu);padding:48px 24px}
+.ring{width:170px;height:170px;border-radius:50%;margin:18px auto 8px;display:grid;place-items:center;position:relative}
+.ring::after{content:"";position:absolute;inset:16px;border-radius:50%;background:var(--card)}
+.ring>div{position:relative;z-index:1;text-align:center}
+.ring strong{font-size:38px;font-weight:800;letter-spacing:-1px;display:block;line-height:1.1}
+.ring small{color:var(--mu);font-size:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 12px}
+.bx{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;text-align:center}
+.bx b{font-size:24px;font-weight:800;display:block}.bx span{color:var(--mu);font-size:12px}
+h2{font-size:15px;font-weight:800;margin:20px 14px 8px}
+.row{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:6px 12px}
+.row div{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.row span{color:var(--mu);font-weight:500}
+.bar{height:5px;border-radius:3px;background:var(--rs);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g)}
+.note{margin:18px 14px 0;color:var(--mu);font-size:12px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-weight:800;font-size:13px;padding:13px 0 12px}
+nav button.on{color:var(--ac)}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--card);padding:9px 16px;border-radius:12px;font-weight:700;font-size:13px;z-index:11;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd"><h1>SignalX</h1><span class="live" id="st">Menyambung ke Twelve Data</span></div>
+  <div id="tk"></div>
+</header>
+<main>
+  <section id="p1">
+    <div class="chips" id="chips"></div>
+    <div id="list"></div>
+  </section>
+  <section id="p2" hidden></section>
+</main>
+<div id="toast"></div>
+<nav>
+  <button data-p="sig" class="on">Signal</button>
+  <button data-p="perf">Performance</button>
+</nav>
+<script>
+const $=s=>document.querySelector(s);
+const STR=['ICT','SND','SNR','AMD','Market Structure','SMC','Retest Sesi','Trendline','H4 Opening Range Failed Breakout','CRT (Candle Range Theory)','SMC Order Block','SMC Fibonacci 71.5%','MSNR SBR / RBS','MSNR Classic V','MSNR Classic A','MSNR OCL','MSNR Quasimodo'];
+const P={s:'XAUUSD',d:2,p:0,o0:0},PAIRS=[P],SV='Twelve Data',SY='XAU/USD';
+let G=[],okSet=new Set(),sigs=[],H=[],rot=0,loaded=false,note='',page='sig',flt='all',lastHtml='';
+const setSt=t=>{const e=$('#st');if(e)e.textContent=t};
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)}
+const errMsg=e=>({server_not_connected:'Twelve Data belum terhubung di akun ini',needs_reauth:'Login Twelve Data perlu diperbarui',approval_required:'Izinkan akses Twelve Data saat diminta',rate_limited:'Batas API Twelve Data tercapai, coba lagi nanti'}[e&&e.code]||'Data live gagal dimuat'+(e&&e.code?' ('+e.code+')':''));
+function parse(r){
+  const t=typeof r.payload=='string'?r.payload:(r.content||[]).map(b=>b.text||'').join('\n');
+  return t.split('\n').map(l=>l.split(';')).filter(a=>a.length>=5&&!isNaN(+a[1])).map(a=>({t:Date.parse(a[0].replace(' ','T')+'Z'),o:+a[1],h:+a[2],l:+a[3],c:+a[4]})).filter(x=>x.t).reverse();
+}
+function ema(C){let a=0,b=0;C.forEach((c,i)=>{a=i?a+(c.c-a)*2/51:c.c;b=i?b+(c.c-b)*2/201:c.c;c.e5=a;c.e2=b})}
+function evalSig(s,C){
+  const m=s.side;s.hit=0;s.stop=s.sl;s.done=0;s.res=null;
+  for(const c of C){
+    if(c.t<s.t)continue;
+    if(m>0?c.l<=s.stop:c.h>=s.stop){s.done=1;s.res=s.hit?'win':'loss';break}
+    if(c.t===s.f)continue;
+    while(s.hit<3&&(m>0?c.h>=s.tp[s.hit]:c.l<=s.tp[s.hit])){s.hit++;if(s.hit<3)s.stop=s.hit==1?s.entry:s.tp[0]}
+    if(s.hit==3){s.done=1;s.res='win';break}
+  }
+  s.px=C[C.length-1].c;
+}
+const mk=(side,strat,t,e,sl,R)=>{const f=x=>+x.toFixed(2);return{pair:'XAUUSD',d:2,side,strat,t,entry:f(e),sl:f(sl),stop:f(sl),tp:[1,2,3].map(k=>f(e+side*R*k)),hit:0,done:0,res:null,px:e}};
+function agg(rows){const m=[];for(const c of rows){const k=Math.floor(c.t/9e5)*9e5,L=m[m.length-1];if(L&&L.t==k){L.h=Math.max(L.h,c.h);L.l=Math.min(L.l,c.l);L.c=c.c}else m.push({t:k,o:c.o,h:c.h,l:c.l,c:c.c})}return m}
+// CRT: candle H4 besar (CRTH/CRTL), sweep satu sisi, close kembali ke dalam, entry pullback 50% leg sweep, SL di ujung sweep, TP3 di sisi seberang (min RR 1:3)
+function crt(cl){
+  const h4=[],S=[],out=[];
+  for(const c of cl){const k=h4k(c.t),L=h4[h4.length-1];if(L&&L.t==k){L.h=Math.max(L.h,c.h);L.l=Math.min(L.l,c.l);L.c=c.c;L.n++}else h4.push({t:k,o:c.o,h:c.h,l:c.l,c:c.c,n:1})}
+  for(let j=11;j<h4.length-1;j++){
+    const c=h4[j],rg=c.h-c.l;let a=0;for(let k=j-10;k<j;k++)a+=h4[k].h-h4[k].l;a/=10;
+    if(c.n>=30&&rg>=a&&Math.abs(c.c-c.o)>=.6*rg)S.push({d:c.c<c.o?1:-1,hi:c.h,lo:c.l,a:c.t+144e5,b:c.t+144e5*4,st:0,used:0});
+  }
+  let cur=null;
+  for(let i=0;i<cl.length;i++){
+    const c=cl[i];
+    if(cur&&!cur.done){evalSig(cur,cl.slice(0,i+1));if(!cur.done)continue}
+    const z=S.filter(x=>!x.used&&c.t>=x.a&&c.t<x.b).pop();if(!z)continue;
+    const d=z.d,lv=d>0?z.lo:z.hi,tg=d>0?z.hi:z.lo;
+    if(z.st==0&&(d>0?c.l<lv:c.h>lv)){z.st=1;z.ext=d>0?c.l:c.h}
+    if(z.st==1){
+      z.ext=d>0?Math.min(z.ext,c.l):Math.max(z.ext,c.h);
+      if(d>0?c.c>lv:c.c<lv){z.st=2;z.en=(lv+z.ext)/2}
+      continue;
+    }
+    if(z.st==2){
+      if(d>0?c.l<z.ext:c.h>z.ext){z.used=1;continue}
+      if(d>0?c.h>=tg:c.l<=tg){z.used=1;continue}
+      if(d>0?c.l<=z.en:c.h>=z.en){
+        const rr=Math.abs(z.en-z.ext);z.used=1;
+        if(rr>0&&Math.abs(tg-z.en)>=3*rr){cur=mk(d,STR[9],c.t+3e5,z.en,z.ext,rr);cur.tp[2]=+tg.toFixed(2);out.unshift(cur)}
+      }
+    }
+  }
+  return out;
+}
+// Strategi dari video: SMC Order Block, SMC Fibonacci 71.5%, RBS/SBR (dihitung di candle M15)
+const atrOf=C=>{let a=0;for(let i=C.length-14;i<C.length;i++)a+=C[i].h-C[i].l;return a/14};
+function piv(C){const n=C.length,p=n-6;if(p<5)return 0;const w=C.slice(p-5,p+6);return{p,h:C[p].h>=Math.max(...w.map(x=>x.h)),l:C[p].l<=Math.min(...w.map(x=>x.l))}}
+// MSNR (Malaysian SNR): level di close candle, entry saat harga kembali ke level (retest), SL di wick atau ujung pola
+function mkLv(C,ty){
+  const n=C.length,a=atrOf(C),P=C[n-3],A=C[n-2],B=C[n-1],br=x=>x.c<x.o,bu=x=>x.c>x.o,bd=x=>Math.abs(x.c-x.o);
+  const pc=C.slice(n-8,n-2).map(x=>x.c);
+  if(ty=='V'&&br(P)&&br(A)&&bu(B)&&A.c<=Math.min(...pc))return{d:1,lv:A.c,sl:Math.min(A.l,B.l)};
+  if(ty=='A'&&bu(P)&&bu(A)&&br(B)&&A.c>=Math.max(...pc))return{d:-1,lv:A.c,sl:Math.max(A.h,B.h)};
+  if(ty=='O'&&bd(A)>=.5*a&&bd(B)>=.5*a){
+    if(br(A)&&br(B))return{d:-1,lv:A.c,sl:A.h+.1*a};
+    if(bu(A)&&bu(B))return{d:1,lv:A.c,sl:A.l-.1*a};
+  }
+  return null;
+}
+// Analisis H4 membuat setup zona; signal muncul saat harga M5 masuk zona entry
+const HN=144e5,HO=108e5,h4k=t=>Math.floor((t-HO)/HN)*HN+HO;
+function h4Closed(){
+  const m=new Map(G.map(c=>[c.t,c])),b={};
+  for(const c of H){const k=h4k(c.t),x=b[k]||(b[k]={t:k,o:c.o,h:c.h,l:c.l,c:c.c,n:0});x.h=Math.max(x.h,c.h);x.l=Math.min(x.l,c.l);x.c=c.c;x.n++}
+  Object.keys(b).map(Number).sort((x,y)=>x-y).slice(0,-1).forEach(k=>{if(!m.has(k)&&b[k].n>=30)m.set(k,b[k])});
+  return [...m.values()].sort((x,y)=>x.t-y.t);
+}
+function setupsTf(C,tf,ex,K){
+  const S=[],st={},seen={};let rb=0,kz=0;
+  const OBN=[STR[4],STR[5],STR[0],STR[10]],KZ=[STR[2],STR[1],STR[6],STR[7],STR[3]];
+  for(let i=30;i<C.length;i++){
+    const D=C.slice(0,i+1),n=D.length,L=D[n-1],a=atrOf(D);
+    const add=o=>{const R=Math.abs((o.d>0?o.hi:o.lo)-o.sl);if(R<.49*a||R>2*a)return;S.push({...o,from:L.t+tf,exp:L.t+tf+ex,dead:0})};
+    const W=D.slice(n-21,n-1),up=L.c>L.o&&L.c>Math.max(...W.map(x=>x.h)),dn=L.c<L.o&&L.c<Math.min(...W.map(x=>x.l));
+    if(K.includes('bos')&&(up||dn))for(let k=n-2;k>=n-7;k--){const c=D[k];
+      if(up?c.c<c.o:c.c>c.o){add({d:up?1:-1,name:OBN[rb++%OBN.length],lo:Math.min(c.o,c.c),hi:Math.max(c.o,c.c),sl:up?c.l-.1*a:c.h+.1*a});break}}
+    const B=D.slice(n-31,n-3),zl=Math.min(...B.map(x=>x.l)),zh=Math.max(...B.map(x=>x.h));
+    if(K.includes('kz')&&L.c>zl+a&&!seen['s'+zl]){seen['s'+zl]=1;add({d:1,name:KZ[kz++%KZ.length],lo:zl,hi:zl+.25*a,sl:zl-.25*a})}
+    if(K.includes('kz')&&L.c<zh-a&&!seen['r'+zh]){seen['r'+zh]=1;add({d:-1,name:KZ[kz++%KZ.length],lo:zh-.25*a,hi:zh,sl:zh+.25*a})}
+    const q=/fib|qm|rbs/.test(K)?piv(D):0;
+    if(q){
+      const P=st.P=st.P||[],hv=D[q.p].h,lw=D[q.p].l;
+      if(q.h)st.R=hv;if(q.l)st.S=lw;
+      const ap=(t,x)=>{const l=P[P.length-1];if(l&&l.t==t){if(t=='H'?x>l.v:x<l.v){l.v=x;l.i=q.p}}else P.push({t,v:x,i:q.p})};
+      if(q.h)ap('H',hv);if(q.l)ap('L',lw);
+      if(P.length>8)P.shift();
+      const e=P[P.length-1],f=P[P.length-2],m=P.slice(-4);
+      if(K.includes('fib')&&e&&f&&e.i==q.p&&Math.abs(e.v-f.v)>=2*a){
+        const k=Math.abs(e.v-f.v),d=e.t=='H'?1:-1,hi=Math.max(e.v,f.v),lo=Math.min(e.v,f.v),lvl=d>0?hi-.715*k:lo+.715*k;
+        add({d,name:STR[11],lo:lvl-.1*a,hi:lvl+.1*a,sl:d>0?lo:hi,tp3:+(d>0?hi+.15*k:lo-.15*k).toFixed(2)});
+      }
+      if(K.includes('qm')&&m.length==4&&m[3].i==q.p){
+        if(m[0].t=='H'&&m[2].v>m[0].v&&m[3].v<m[1].v)add({d:-1,name:STR[16],lo:m[0].v-.1*a,hi:m[0].v+.1*a,sl:m[2].v+.1*a});
+        if(m[0].t=='L'&&m[2].v<m[0].v&&m[3].v>m[1].v)add({d:1,name:STR[16],lo:m[0].v-.1*a,hi:m[0].v+.1*a,sl:m[2].v-.1*a});
+      }
+    }
+    if(K.includes('rbs')&&st.R&&L.c>st.R+.2*a){add({d:1,name:STR[12],lo:st.R-.15*a,hi:st.R+.15*a,sl:st.R-.5*a});st.R=0}
+    if(K.includes('rbs')&&st.S&&L.c<st.S-.2*a){add({d:-1,name:STR[12],lo:st.S-.15*a,hi:st.S+.15*a,sl:st.S+.5*a});st.S=0}
+    if(K.includes('msn'))for(const [ty,nm] of [['V',STR[13]],['A',STR[14]],['O',STR[15]]]){
+      const m=mkLv(D,ty);if(m&&!seen[ty+m.lv]){seen[ty+m.lv]=1;add({d:m.d,name:nm,lo:m.lv-.1*a,hi:m.lv+.1*a,sl:m.sl})}}
+  }
+  return S;
+}
+function tfClosed(tf,off){
+  const b={};
+  for(const c of H){const k=Math.floor((c.t-off)/tf)*tf+off,x=b[k]||(b[k]={t:k,o:c.o,h:c.h,l:c.l,c:c.c,n:0});x.h=Math.max(x.h,c.h);x.l=Math.min(x.l,c.l);x.c=c.c;x.n++}
+  return Object.keys(b).map(Number).sort((x,y)=>x-y).slice(0,-1).filter(k=>b[k].n>=tf/3e5*.6).map(k=>b[k]);
+}
+// Timeframe analisis per strategi: H4 zona kunci, H1 struktur dan pivot, M30 pola candle MSNR
+const allSetups=()=>[].concat(
+  setupsTf(h4Closed(),HN,72*36e5,'kz'),
+  setupsTf(tfClosed(36e5,0),36e5,48*36e5,'bos,fib,qm,rbs'),
+  setupsTf(tfClosed(18e5,0),18e5,24*36e5,'msn'));
+function trig(S,M){
+  const out=[],F=S.slice().sort((x,y)=>x.from-y.from);let cur=null;
+  for(let i=0;i<M.length;i++){
+    const c=M[i];
+    if(cur&&!cur.done){evalSig(cur,M.slice(0,i+1));if(!cur.done)continue}
+    for(const q of F){
+      if(q.dead||c.t<q.from||c.t>=q.exp)continue;
+      const d=q.d;
+      if(d>0?c.o<q.lo:c.o>q.hi){q.dead=1;continue}
+      if(d>0?c.l<=q.hi:c.h>=q.lo){
+        q.dead=1;const e=d>0?Math.min(c.o,q.hi):Math.max(c.o,q.lo),R=Math.abs(e-q.sl);
+        if(R>0){cur=mk(d,q.name,c.t,e,q.sl,R);cur.f=c.t;if(q.tp3)cur.tp[2]=q.tp3;out.unshift(cur)}
+        break;
+      }
+    }
+  }
+  return out;
+}
+function rebuild(){
+  const out=trig(allSetups(),H).concat(crt(H.slice(0,-1)));
+  out.forEach(s=>{evalSig(s,H);s.k=s.strat+s.t});
+  out.sort((x,y)=>y.t-x.t);const W={},Lo={};out.forEach(s=>{if(s.res=='win')W[s.strat]=(W[s.strat]||0)+1;else if(s.res=='loss')Lo[s.strat]=(Lo[s.strat]||0)+1});
+  okSet=new Set(STR.filter(n=>{const w=W[n]||0,l=Lo[n]||0;return n.startsWith('MSNR')||(w>0&&(w+l<5||w/(w+l)>=.6))}));
+  const old=new Map(sigs.map(s=>[s.k,s]));sigs=out.filter(s=>okSet.has(s.strat));
+  if(loaded)for(const s of sigs){const o=old.get(s.k);
+    if(!o)toast('Signal baru: XAUUSD '+(s.side>0?'BUY':'SELL'));
+    else if(s.done&&!o.done)toast(s.res=='win'?'✅ XAUUSD TP'+s.hit+' tercapai':'❌ XAUUSD kena SL');
+    else if(s.hit>o.hit)toast('✅ XAUUSD kena TP'+s.hit)}
+  P.p=H[H.length-1].c;P.o0=H[Math.max(0,H.length-289)].c;
+}
+function merge(rows){
+  const m=new Map(H.map(c=>[c.t,c]));rows.forEach(r=>m.set(r.t,r));
+  H=[...m.values()].sort((a,b)=>a.t-b.t).slice(-3000);
+  if(H.length<100){note='Data M5 belum cukup';return}
+  rebuild();loaded=true;setSt('XAUUSD live, update tiap 30 detik, RR 1:3');render();
+}
+async function start(){
+  let mcp=null;
+  try{mcp=await window.claude.use('mcp')}catch(e){}
+  if(!mcp){note='Data live tidak tersedia di tampilan ini. Buka lewat claude.ai.';setSt('Tidak terhubung');render();return}
+  try{G=parse(await mcp.callTool(SV,'get_time_series',{symbol:SY,interval:'4h',outputsize:700})).slice(0,-1)}catch(e){G=[]}
+  try{
+    merge(parse(await mcp.callTool(SV,'get_time_series',{symbol:SY,interval:'5min',outputsize:2500})));
+  }catch(e){note=errMsg(e);setSt('Tidak terhubung');render();return}
+  mcp.watchTool(SV,'get_time_series',{symbol:SY,interval:'5min',outputsize:30},ev=>{
+    if(ev.type=='error'){setSt(errMsg(ev.error));return}
+    merge(parse(ev.result));
+  },{refetchInterval:30000});
+}
+
+const fmt=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'});
+function card(s){
+  const f=v=>v.toFixed(s.d),buy=s.side>0,loss=s.res=='loss';
+  const stt=s.done?(s.res=='win'?['win','✅ WIN']:['loss','❌ LOSS']):['act','Aktif'];
+  const pos=Math.max(0,Math.min(100,(s.px-s.sl)/(s.tp[2]-s.sl)*100));
+  const tps=s.tp.map((v,k)=>`<div class="c ${s.hit>k?'ok':''}"><i>TP${k+1}${s.hit>k?' ✅':''}</i><b>${f(v)}</b></div>`).join('');
+  return `<div class="cd"><div class="top"><span class="pair">${s.pair}</span><span class="sd ${buy?'buy':'sell'}">${buy?'BUY':'SELL'}</span><span class="st ${stt[0]}">${stt[1]}</span></div>
+  <div class="sub"><b>${s.strat}</b> pada ${fmt(s.t)}</div>
+  <div class="gr"><div class="c w"><i>Entry</i><b>${f(s.entry)}</b></div><div class="c w ${loss?'no':''}"><i>SL${loss?' ❌':''}</i><b>${f(s.sl)}</b></div>${tps}</div>
+  <div class="lad"><span style="left:0"></span><span style="left:25%"></span><span style="left:50%"></span><span style="left:75%"></span><span style="left:100%"></span>${s.done?'':`<em style="left:${pos}%"></em>`}</div>
+  ${s.done?'':`<div class="ft">Harga sekarang <b>${f(s.px)}</b>${s.hit?', SL digeser ke '+(s.hit==1?'entry':'TP1'):''}</div>`}</div>`;
+}
+function stats(){
+  const w=sigs.filter(s=>s.res=='win').length,l=sigs.filter(s=>s.res=='loss').length;
+  return{w,l,a:sigs.filter(s=>!s.done).length,wr:w+l?w/(w+l)*100:0}
+}
+function render(){
+  const S=stats();
+  $('#tk').innerHTML=PAIRS.map(P=>`<span>${P.s} <b class="${P.p>=P.o0?'up':'dn'}">${P.p.toFixed(P.d)}</b></span>`).join('');
+  let h;
+  if(page=='sig'){
+    const L=sigs.filter(s=>flt=='all'||(flt=='act')==!s.done).slice(0,40);
+    $('#chips').innerHTML=[['all','Semua',sigs.length],['act','Aktif',S.a],['done','Selesai',sigs.length-S.a]].map(c=>`<button class="chip ${flt==c[0]?'on':''}" data-f="${c[0]}">${c[1]} ${c[2]}</button>`).join('');
+    h=L.length?L.map(card).join(''):'<div class="emp">'+(loaded?'Belum ada setup valid. Signal baru akan muncul otomatis di sini.':(note||'Menyambung ke Twelve Data...'))+'</div>';
+    if(h!==lastHtml){$('#list').innerHTML=h;lastHtml=h}
+  }else{
+    const col=S.w+S.l?`conic-gradient(var(--g) ${S.wr*3.6}deg,var(--r) 0)`:'var(--bd)';
+    const hits=[1,2,3].map(k=>sigs.filter(s=>s.hit>=k).length);
+    const rows=STR.filter(n=>okSet.has(n)).map(n=>{
+      const a=sigs.filter(s=>s.strat==n),w=a.filter(s=>s.res=='win').length,l=a.filter(s=>s.res=='loss').length,wr=w+l?w/(w+l)*100:0;
+      return {n,w,l,wr,t:w+l}
+    }).sort((a,b)=>b.t-a.t).map(r=>`<div class="row"><div>${r.n}<span>${r.t?r.w+'W / '+r.l+'L, '+r.wr.toFixed(0)+'%':'belum ada'}</span></div>${r.t?`<div class="bar"><i style="width:${r.wr}%"></i></div>`:''}</div>`).join('');
+    $('#p2').innerHTML=`<div class="ring" style="background:${col}"><div><strong>${S.wr.toFixed(1)}%</strong><small>Winrate</small></div></div>
+    <div class="g3"><div class="bx"><b class="up">${S.w}</b><span>Win</span></div><div class="bx"><b class="dn">${S.l}</b><span>Loss</span></div><div class="bx"><b>${S.w+S.l}</b><span>Selesai</span></div></div>
+    <h2>TP yang tercapai</h2><div class="g3"><div class="bx"><b>${hits[0]}</b><span>TP1</span></div><div class="bx"><b>${hits[1]}</b><span>TP2</span></div><div class="bx"><b>${hits[2]}</b><span>TP3</span></div></div>
+    <h2>Hasil per strategi</h2>${rows}
+    <p class="note">Win berarti minimal TP1 tercapai sebelum SL. Setelah TP1, SL digeser ke entry. Data XAU/USD M5 dan H4 dari Twelve Data, waktu mengikuti data dan hari dimulai 00:00. Jika SL dan TP tersentuh dalam satu candle, dihitung SL. CRT: candle H4 besar, sweep satu sisi range, close kembali ke dalam, entry di pullback 50% leg sweep, SL di ujung sweep, TP3 di CRTH atau CRTL (minimal RR 1:3). Zona entry dianalisis di timeframe yang sesuai: H4 untuk zona SNR, SND, Retest Sesi, Trendline, AMD dan untuk CRT, H1 untuk Market Structure, SMC, ICT, Order Block, Fibonacci, SBR/RBS, Quasimodo, dan M30 untuk pola candle MSNR (Classic V, Classic A, OCL). Signal muncul saat harga M5 masuk zona itu. SL di luar zona, TP1 sampai TP3 di 1×, 2×, 3× jarak SL, dan TP3 Fibonacci di ekstensi 15%. Riwayat dihitung ulang memakai aturan strategi yang sama. Strategi non-MSNR dengan winrate di bawah 60% (minimal 5 trade selesai) atau belum punya win disembunyikan, jadi winrate di sini sudah terseleksi dan lebih tinggi dari hasil yang sebenarnya. Setup MSNR (Classic V, Classic A, SBR/RBS, Quasimodo, OCL) selalu tampil. Bukan saran investasi.</p>`;
+  }
+}
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-p]'),f=e.target.closest('[data-f]');
+  if(p){page=p.dataset.p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b==p));$('#p1').hidden=page!='sig';$('#p2').hidden=page!='perf';lastHtml='';scrollTo(0,0);render()}
+  if(f){flt=f.dataset.f;lastHtml='';render()}
+});
+render();start();
+</script>
+</body>
+</html>
